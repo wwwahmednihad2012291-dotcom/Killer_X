@@ -372,7 +372,7 @@
       border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 14px;
       padding: 7px 14px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       color: #fde68a;
       white-space: nowrap;
@@ -386,23 +386,23 @@
 
     .cabin-item {
       position: absolute;
-      width: 66px;
-      height: 66px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       border: 2px solid #fbbf24;
       background: rgba(41, 37, 36, 0.92);
       color: #ffffff;
       font-family: inherit;
-      font-size: 26px;
+      font-size: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transform: translate(-50%, -50%);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-      transition: transform 0.12s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      transition: transform 0.1s ease;
     }
-    .cabin-item:active { transform: translate(-50%, -50%) scale(0.92); }
+    .cabin-item:active { transform: translate(-50%, -50%) scale(0.9); }
     .cabin-item.trap {
       border-color: #ef4444;
       background: rgba(127, 29, 29, 0.9);
@@ -543,9 +543,9 @@
     <button type="button" class="top-bar-btn" onclick="backToStart()">القائمة الرئيسية</button>
     <div class="hud">
       <div class="hud-hearts">القلوب: <span id="s3Hearts">❤️❤️❤️❤️❤️</span></div>
-      <div class="hud-hits">المفاتيح/العلامات: <span id="s3Found">0</span> / <span id="s3Goal">10</span></div>
+      <div class="hud-hits">المفاتيح: <span id="s3Found">0</span> / <span id="s3Goal">20</span></div>
     </div>
-    <div class="cabin-info-bar">داخل الكوخ: اضغط على المفاتيح 🔑 وتجنب الفخاخ ⚠️</div>
+    <div class="cabin-info-bar">داخل الكوخ: اجمع المفاتيح 🔑 وتجنب الفخاخ ⚠️</div>
     <div class="cabin-room" id="cabinRoom"></div>
   </div>
 
@@ -575,9 +575,12 @@
         endCycleMs: 3600,
         s2StartSpeed: 5,
         s2EndSpeed: 10,
-        s3Goal: 10,
-        s3SpawnMs: 1200,
-        s3LifeMs: 2400
+        s3Goal: 20,
+        s3WaveItems: 20,
+        s3WaveKeys: 5,
+        s3WaveMs: 5000,
+        s3StartLifeMs: 3000,
+        s3EndLifeMs: 3000
       },
       medium: {
         targetHits: 300,
@@ -588,9 +591,12 @@
         endCycleMs: 3200,
         s2StartSpeed: 7,
         s2EndSpeed: 13,
-        s3Goal: 15,
-        s3SpawnMs: 950,
-        s3LifeMs: 1900
+        s3Goal: 25,
+        s3WaveItems: 25,
+        s3WaveKeys: 4,
+        s3WaveMs: 5000,
+        s3StartLifeMs: 2500,
+        s3EndLifeMs: 2500
       },
       hard: {
         targetHits: 400,
@@ -601,9 +607,12 @@
         endCycleMs: 3000,
         s2StartSpeed: 10,
         s2EndSpeed: 15,
-        s3Goal: 20,
-        s3SpawnMs: 750,
-        s3LifeMs: 1550
+        s3Goal: 30,
+        s3WaveItems: 30,
+        s3WaveKeys: 3,
+        s3WaveMs: 5000,
+        s3StartLifeMs: 2000,
+        s3EndLifeMs: 1000
       }
     };
 
@@ -677,7 +686,8 @@
     let s3Active = false;
     let s3Hearts = MAX_HEARTS;
     let s3Found = 0;
-    let s3Timer = null;
+    let s3WaveTimer = null;
+    let s3SpawnTimers = [];
     let s3Items = [];
 
     function saveProgress() {
@@ -1288,7 +1298,7 @@
       }
     }
 
-    // --- كود المرحلة الثالثة (داخل الكوخ) ---
+    // --- كود المرحلة الثالثة (داخل الكوخ: موجات كل 5 ثواني) ---
     function updateS3Hud() {
       const cfg = MODE_CONFIG[currentMode];
       s3HeartsEl.textContent = "❤️".repeat(Math.max(0, s3Hearts));
@@ -1296,10 +1306,18 @@
       s3GoalEl.textContent = cfg.s3Goal;
     }
 
+    function getS3ItemLifeMs() {
+      const cfg = MODE_CONFIG[currentMode];
+      const p = Math.min(1, s3Found / cfg.s3Goal);
+      return Math.round(cfg.s3StartLifeMs - p * (cfg.s3StartLifeMs - cfg.s3EndLifeMs));
+    }
+
     function stopStage3() {
       s3Active = false;
-      clearTimeout(s3Timer);
-      s3Timer = null;
+      clearTimeout(s3WaveTimer);
+      s3WaveTimer = null;
+      for (const id of s3SpawnTimers) clearTimeout(id);
+      s3SpawnTimers = [];
       for (const item of s3Items) {
         if (item.timeoutId) clearTimeout(item.timeoutId);
         if (item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
@@ -1307,22 +1325,24 @@
       s3Items = [];
     }
 
-    function spawnCabinItem() {
+    function spawnSingleCabinMark(isKey) {
       if (!s3Active) return;
-      const cfg = MODE_CONFIG[currentMode];
-      const isTrap = Math.random() < 0.34;
 
       const w = cabinRoom.clientWidth;
       const h = cabinRoom.clientHeight;
-      const x = 60 + Math.random() * Math.max(60, w - 120);
-      const y = 120 + Math.random() * Math.max(60, h - 180);
+      const marginX = 42;
+      const topMargin = 105;
+      const bottomMargin = 42;
+
+      const x = marginX + Math.random() * Math.max(40, w - marginX * 2);
+      const y = topMargin + Math.random() * Math.max(40, h - topMargin - bottomMargin);
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cabin-item " + (isTrap ? "trap" : "clue");
+      btn.className = "cabin-item " + (isKey ? "clue" : "trap");
       btn.style.left = `${x}px`;
       btn.style.top = `${y}px`;
-      btn.textContent = isTrap ? "⚠️" : "🔑";
+      btn.textContent = isKey ? "🔑" : "⚠️";
 
       const entry = { el: btn, timeoutId: null };
 
@@ -1334,7 +1354,7 @@
         btn.remove();
         s3Items = s3Items.filter(i => i !== entry);
 
-        if (isTrap) {
+        if (!isKey) {
           s3Hearts -= 1;
           missSplat.classList.add("active");
           setTimeout(() => missSplat.classList.remove("active"), 300);
@@ -1343,18 +1363,19 @@
             stopStage3();
             setModal(
               "انتهت القلوب!",
-              "لمست فخاً داخل الكوخ وخلصت قلوبك الخمسة.",
+              "ضغطت على فخ داخل الكوخ وخلصت قلوبك الخمسة.",
               [{ text: "إعادة المرحلة الثالثة", className: "btn-retry", onClick: startStage3 }]
             );
           }
         } else {
           s3Found += 1;
           updateS3Hud();
+          const cfg = MODE_CONFIG[currentMode];
           if (s3Found >= cfg.s3Goal) {
             stopStage3();
             setModal(
               "أنهيت المرحلة الثالثة!",
-              "جمعت كل المفاتيح داخل الكوخ بنجاح.",
+              `جمعت ${cfg.s3Goal} مفاتيح داخل الكوخ بنجاح.`,
               [
                 { text: "العودة للقائمة الرئيسية", className: "btn-unlock", onClick: backToStart },
                 { text: "إعادة المرحلة الثالثة", className: "btn-retry", onClick: startStage3 }
@@ -1367,14 +1388,34 @@
       entry.timeoutId = setTimeout(() => {
         btn.remove();
         s3Items = s3Items.filter(i => i !== entry);
-      }, cfg.s3LifeMs);
+      }, getS3ItemLifeMs());
 
       cabinRoom.appendChild(btn);
       s3Items.push(entry);
+    }
 
-      if (s3Active) {
-        s3Timer = setTimeout(spawnCabinItem, cfg.s3SpawnMs);
+    function scheduleCabinWave5s() {
+      if (!s3Active) return;
+      const cfg = MODE_CONFIG[currentMode];
+      const total = cfg.s3WaveItems;
+      const keysCount = cfg.s3WaveKeys;
+
+      const list = [];
+      for (let i = 0; i < total; i++) {
+        list.push(i < keysCount);
       }
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+
+      for (let i = 0; i < list.length; i++) {
+        const delay = Math.round((i / total) * (cfg.s3WaveMs - 250) + Math.random() * 140);
+        const tid = setTimeout(() => spawnSingleCabinMark(list[i]), delay);
+        s3SpawnTimers.push(tid);
+      }
+
+      s3WaveTimer = setTimeout(scheduleCabinWave5s, cfg.s3WaveMs);
     }
 
     function startStage3() {
@@ -1387,7 +1428,7 @@
       stage3Screen.classList.add("active");
       updateS3Hud();
       startBgMusic();
-      spawnCabinItem();
+      scheduleCabinWave5s();
     }
 
     function backToStart() {
