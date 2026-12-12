@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مغامرة الهروب - المراحل</title>
+  <title>مغامرة المراوغة - المراحل</title>
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -178,7 +178,7 @@
       top: 12px;
       right: 12px;
       z-index: 48;
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       padding: 8px 13px;
@@ -188,7 +188,6 @@
     }
     .hud-hearts { color: #fb7185; }
     .hud-hits { color: #fbbf24; }
-    .hud-timer { color: #4ade80; }
 
     .top-bar-btn {
       position: fixed;
@@ -201,7 +200,7 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 800;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.9);
       color: #f8fafc;
       cursor: pointer;
     }
@@ -252,6 +251,7 @@
       padding: 0 4px;
     }
 
+    /* مشهد الجري بعد المرحلة الأولى أو الخروج من الكوخ بعد المرحلة الثالثة */
     .chase-scene {
       display: none;
       position: fixed;
@@ -352,6 +352,7 @@
     }
     .jump-btn:active { transform: scale(0.95); }
 
+    /* دوائر المفاتيح في المرحلة الرابعة */
     .s4-keys-layer {
       position: absolute;
       inset: 0;
@@ -379,156 +380,81 @@
     }
     .s4-key-circle:active { transform: translate(-50%, -50%) scale(0.9); }
 
-    /* المرحلة الثالثة: الكوخ والأقفال العشرة والسجادة والحفرة */
+    /* المرحلة الثالثة: داخل الكوخ */
     .stage3-screen {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 45;
       background:
-        radial-gradient(circle at 50% 40%, rgba(180, 83, 9, 0.22), rgba(12, 10, 9, 0.94)),
+        radial-gradient(circle at 50% 45%, rgba(180, 83, 9, 0.25), rgba(12, 10, 9, 0.92)),
         url("bg.jpg") center/cover no-repeat;
-      align-items: center;
-      justify-content: center;
-      padding: 66px 14px 18px;
-      overflow-y: auto;
-    }
-    .stage3-screen.active { display: flex; }
-
-    .cabin-card {
-      width: 100%;
-      max-width: 470px;
-      background: rgba(28, 25, 23, 0.94);
-      border: 2px solid rgba(251, 191, 36, 0.35);
-      border-radius: 22px;
-      padding: 18px;
-      text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
-    }
-
-    .lock-badge {
-      display: inline-block;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fde68a;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .lock-title {
-      margin: 0 0 6px;
-      font-size: 19px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .lock-sub {
-      margin: 0 0 14px;
-      font-size: 13px;
-      color: #e7e5e4;
-      line-height: 1.5;
-    }
-
-    .shapes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .shape-btn {
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
-      background: #292524;
-      color: #ffffff;
-      padding: 12px 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-family: inherit;
-      transition: transform 0.1s ease, border-color 0.15s ease;
-    }
-    .shape-btn:active { transform: scale(0.95); }
-    .shape-btn.wrong-shake {
-      border-color: #ef4444;
-      background: rgba(127, 29, 29, 0.75);
-    }
-
-    .shape-name {
-      font-size: 12px;
-      font-weight: 800;
-      color: #fde68a;
-    }
-
-    .rug-area {
-      position: relative;
-      height: 190px;
-      border-radius: 16px;
-      background: #1c1917;
-      border: 1px dashed rgba(251, 191, 36, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
-      margin-top: 10px;
     }
+    .stage3-screen.active { display: block; }
 
-    .pit-hole {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #000000 55%, #292524 100%);
-      border: 3px solid #78716c;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f87171;
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .rug-cover {
+    .cabin-floor {
       position: absolute;
-      inset: 12px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #991b1b, #7c2d12);
-      border: 2px solid #f59e0b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      font-weight: 900;
-      color: #fef3c7;
-      cursor: pointer;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .rug-cover.pushed {
-      transform: translateX(115%);
-      opacity: 0.25;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(69, 26, 3, 0.35) 0px,
+          rgba(69, 26, 3, 0.35) 2px,
+          transparent 2px,
+          transparent 64px
+        );
       pointer-events: none;
     }
 
-    .hole-tap-btn {
-      margin-top: 12px;
-      width: 100%;
-      border: none;
+    .cabin-info-bar {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 46;
+      background: rgba(28, 25, 23, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 14px;
-      padding: 13px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 900;
-      background: #22c55e;
-      color: #052e16;
-      cursor: pointer;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde68a;
+      white-space: nowrap;
     }
-    .hole-tap-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+
+    .cabin-room {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cabin-item {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid #fbbf24;
+      background: rgba(41, 37, 36, 0.92);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      transition: transform 0.1s ease;
+    }
+    .cabin-item:active { transform: translate(-50%, -50%) scale(0.9); }
+    .cabin-item.trap {
+      border-color: #ef4444;
+      background: rgba(127, 29, 29, 0.9);
+    }
+    .cabin-item.clue {
+      border-color: #22c55e;
+      background: rgba(20, 83, 45, 0.92);
     }
 
     .modal {
@@ -633,10 +559,10 @@
     <div class="dodge-layer" id="dodgeLayer"></div>
   </div>
 
-  <!-- مشهد الجري للانتقال -->
+  <!-- نهاية المرحلة الأولى / الخروج من الكوخ بعد المرحلة الثالثة -->
   <div class="chase-scene" id="chaseScene">
     <div class="end-banner">
-      <h2 id="chaseTitle" style="margin:0; font-size:19px; color:#4ade80;">انتهت المرحلة!</h2>
+      <h2 id="chaseTitle" style="margin:0; font-size:19px; color:#4ade80;">انتهت المرحلة الأولى!</h2>
       <div class="modal-actions" id="chaseActions"></div>
     </div>
     <div class="running-sticker">🏃‍♂️</div>
@@ -654,34 +580,16 @@
     <div class="rotate-tip" id="s2RotateTip">يفضل تدوير الشاشة بالعرض للمرحلة الثانية</div>
   </div>
 
-  <!-- المرحلة الثالثة: الكوخ والأقفال العشرة والسجادة والحفرة -->
+  <!-- المرحلة الثالثة: داخل الكوخ -->
   <div class="stage3-screen" id="stage3Screen">
+    <div class="cabin-floor"></div>
     <button type="button" class="top-bar-btn" onclick="backToStart()">القائمة الرئيسية</button>
     <div class="hud">
       <div class="hud-hearts">القلوب: <span id="s3Hearts">❤️❤️❤️❤️❤️</span></div>
-      <div class="hud-hits">المفاتيح المتبقية: <span id="s3KeysLeft">100</span></div>
-      <div class="hud-timer">الوقت: <span id="s3TimeLeft">200</span> ث</div>
+      <div class="hud-hits">المفاتيح: <span id="s3Found">0</span> / <span id="s3Goal">20</span></div>
     </div>
-
-    <div class="cabin-card" id="cabinLocksView">
-      <div class="lock-badge" id="lockBadge">القفل 1 من 10 — باب الكوخ</div>
-      <h2 class="lock-title" id="lockPromptTitle">ابحث عن القفل الدائري</h2>
-      <p class="lock-sub" id="lockPromptSub">استخدم 3 مفاتيح واضغط على الشكل الصحيح لفتح القفل.</p>
-      <div class="shapes-grid" id="shapesGrid"></div>
-    </div>
-
-    <div class="cabin-card" id="cabinHoleView" style="display:none;">
-      <div class="lock-badge">العلية / السطح — مخرج الهروب</div>
-      <h2 class="lock-title">ادفع السجادة واضغط 20 مرة للدخول للحفرة!</h2>
-      <p class="lock-sub" id="holeStatusText">ادفع السجادة أولاً حتى تنكشف الحفرة، ثم اضغط 20 ضغطة قبل انتهاء الوقت.</p>
-      <div class="rug-area">
-        <div class="pit-hole">الحفرة</div>
-        <div class="rug-cover" id="rugCover" onclick="pushRug()">اضغط لدفع السجادة</div>
-      </div>
-      <button type="button" class="hole-tap-btn" id="holeTapBtn" onclick="tapHole()" disabled>
-        ضغطة الهروب (<span id="holeTapsCount">0</span> / 20)
-      </button>
-    </div>
+    <div class="cabin-info-bar">داخل الكوخ: اجمع المفاتيح 🔑 قبل انتهاء وقتها وتجنب الفخاخ ⚠️</div>
+    <div class="cabin-room" id="cabinRoom"></div>
   </div>
 
   <!-- المرحلة الرابعة: شارع 2D + مفاتيح دائرية + دخول بيت -->
@@ -721,7 +629,11 @@
         endCycleMs: 3600,
         s2StartSpeed: 5,
         s2EndSpeed: 10,
-        s3TimeSec: 200,
+        s3Goal: 20,
+        s3WaveItems: 20,
+        s3WaveKeys: 5,
+        s3WaveMs: 5000,
+        s3KeyLifeMs: 2000,
         s4Goal: 20,
         s4KeyIntervalMs: 1700,
         s4KeyLifeMs: 2600
@@ -735,7 +647,11 @@
         endCycleMs: 3200,
         s2StartSpeed: 7,
         s2EndSpeed: 13,
-        s3TimeSec: 150,
+        s3Goal: 25,
+        s3WaveItems: 25,
+        s3WaveKeys: 4,
+        s3WaveMs: 5000,
+        s3KeyLifeMs: 1500,
         s4Goal: 25,
         s4KeyIntervalMs: 1450,
         s4KeyLifeMs: 2200
@@ -749,36 +665,15 @@
         endCycleMs: 3000,
         s2StartSpeed: 10,
         s2EndSpeed: 15,
-        s3TimeSec: 100,
+        s3Goal: 30,
+        s3WaveItems: 30,
+        s3WaveKeys: 3,
+        s3WaveMs: 5000,
+        s3KeyLifeMs: 1000,
         s4Goal: 30,
         s4KeyIntervalMs: 1200,
         s4KeyLifeMs: 1850
       }
-    };
-
-    const CABIN_LOCKS = [
-      { idx: 1, place: "باب الكوخ", targetShape: "circle", keysCost: 3, optionsCount: 3 },
-      { idx: 2, place: "النافذة اليمنى", targetShape: "square", keysCost: 5, optionsCount: 5 },
-      { idx: 3, place: "النافذة المجاورة", targetShape: "square", keysCost: 6, optionsCount: 6 },
-      { idx: 4, place: "النافذة الرابعة", targetShape: "circle", keysCost: 7, optionsCount: 6 },
-      { idx: 5, place: "النافذة الخامسة", targetShape: "triangle", keysCost: 8, optionsCount: 6 },
-      { idx: 6, place: "النافذة السادسة", targetShape: "star", keysCost: 10, optionsCount: 6 },
-      { idx: 7, place: "النافذة السابعة", targetShape: "pentagon", keysCost: 11, optionsCount: 6 },
-      { idx: 8, place: "النافذة الثامنة", targetShape: "rectangle", keysCost: 12, optionsCount: 6 },
-      { idx: 9, place: "النافذة التاسعة", targetShape: "triangle", keysCost: 12, optionsCount: 6 },
-      { idx: 10, place: "العلية / السطح", targetShape: "heptagon", keysCost: 14, optionsCount: 6 }
-    ];
-
-    const ALL_SHAPES = ["circle", "square", "triangle", "star", "pentagon", "rectangle", "hexagon", "heptagon"];
-    const SHAPE_LABELS_AR = {
-      circle: "دائري",
-      square: "مربع",
-      triangle: "مثلث",
-      star: "نجمة",
-      pentagon: "خماسي",
-      rectangle: "مستطيل",
-      hexagon: "سداسي",
-      heptagon: "سباعي"
     };
 
     const MAX_HEARTS = 5;
@@ -807,18 +702,9 @@
 
     const stage3Screen = document.getElementById("stage3Screen");
     const s3HeartsEl = document.getElementById("s3Hearts");
-    const s3KeysLeftEl = document.getElementById("s3KeysLeft");
-    const s3TimeLeftEl = document.getElementById("s3TimeLeft");
-    const cabinLocksView = document.getElementById("cabinLocksView");
-    const lockBadge = document.getElementById("lockBadge");
-    const lockPromptTitle = document.getElementById("lockPromptTitle");
-    const lockPromptSub = document.getElementById("lockPromptSub");
-    const shapesGrid = document.getElementById("shapesGrid");
-    const cabinHoleView = document.getElementById("cabinHoleView");
-    const rugCover = document.getElementById("rugCover");
-    const holeTapBtn = document.getElementById("holeTapBtn");
-    const holeTapsCountEl = document.getElementById("holeTapsCount");
-    const holeStatusText = document.getElementById("holeStatusText");
+    const s3FoundEl = document.getElementById("s3Found");
+    const s3GoalEl = document.getElementById("s3Goal");
+    const cabinRoom = document.getElementById("cabinRoom");
 
     const stage4Screen = document.getElementById("stage4Screen");
     const s4HeartsEl = document.getElementById("s4Hearts");
@@ -869,18 +755,16 @@
     let playerVy = 0;
     let isJumping = false;
     let invulnTimer = 0;
-    let s2LastFrame = 0;
+    let lastFrameTime = 0;
     let s2RafId = null;
 
-    // المرحلة الثالثة (10 أقفال + 100 مفتاح + سجادة وحفرة)
+    // المرحلة الثالثة
     let s3Active = false;
     let s3Hearts = MAX_HEARTS;
-    let s3KeysLeft = 100;
-    let s3TimeLeft = 200;
-    let s3TimerInterval = null;
-    let s3LockIndex = 0;
-    let rugPushed = false;
-    let holeTaps = 0;
+    let s3Found = 0;
+    let s3WaveTimer = null;
+    let s3SpawnTimers = [];
+    let s3Items = [];
 
     // المرحلة الرابعة
     let s4Active = false;
@@ -956,6 +840,7 @@
       runSound.currentTime = 0;
     }
 
+    // تدرج الاحمرار حسب عدد القلوب المتبقية ثم التحول لأسود عند الصفر
     function clearDamageOverlay() {
       clearTimeout(tempRedTimeout);
       clearTimeout(blackFadeTimeout);
@@ -1072,7 +957,7 @@
       );
     }
 
-    // --- المرحلة الأولى ---
+    // --- كود المرحلة الأولى ---
     function updateS1Hud() {
       const cfg = MODE_CONFIG[currentMode];
       s1HeartsEl.textContent = "❤️".repeat(Math.max(0, s1Hearts));
@@ -1153,7 +1038,8 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "dodge-circle";
-      btn.style.left = `${x}px`; btn.style.top = `${y}px`;
+      btn.style.left = `${x}px`;
+      btn.style.top = `${y}px`;
 
       const label = document.createElement("span");
       label.className = "dodge-label";
@@ -1238,7 +1124,7 @@
       scheduleCycle();
     }
 
-    // --- دوال رسم مشتركة للشارع الليلي 2D واللاعب ---
+    // --- دالة رسم مشتركة للشارع الليلي 2D واللاعب ---
     function drawNightRoadBase(ctx, canvas, roadScroll, roadTopY) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -1336,7 +1222,7 @@
       ctx.stroke();
     }
 
-    // --- المرحلة الثانية ---
+    // --- كود المرحلة الثانية ---
     function resizeS2Canvas() {
       s2Canvas.width = window.innerWidth;
       s2Canvas.height = window.innerHeight;
@@ -1493,6 +1379,7 @@
       }
     }
 
+    let s2LastFrame = 0;
     function loopStage2(now) {
       if (!s2Active) return;
       const dt = Math.min(0.05, (now - s2LastFrame) / 1000);
@@ -1585,16 +1472,479 @@
       }
     }
 
-    // --- المرحلة الثالثة: 10 أقفال و100 مفتاح والسجادة والحفرة ---
-    function createShapeSvg(shape) {
-      if (shape === "circle") {
-        return `<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15" fill="none" stroke="#38bdf8" stroke-width="3.5"/></svg>`;
+    // --- كود المرحلة الثالثة (داخل الكوخ) ---
+    function updateS3Hud() {
+      const cfg = MODE_CONFIG[currentMode];
+      s3HeartsEl.textContent = "❤️".repeat(Math.max(0, s3Hearts));
+      s3FoundEl.textContent = s3Found;
+      s3GoalEl.textContent = cfg.s3Goal;
+    }
+
+    function stopStage3() {
+      s3Active = false;
+      clearTimeout(s3WaveTimer);
+      s3WaveTimer = null;
+      for (const id of s3SpawnTimers) clearTimeout(id);
+      s3SpawnTimers = [];
+      for (const item of s3Items) {
+        if (item.timeoutId) clearTimeout(item.timeoutId);
+        if (item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
       }
-      if (shape === "square") {
-        return `<svg width="42" height="42" viewBox="0 0 42 42"><rect x="8" y="8" width="26" height="26" fill="none" stroke="#4ade80" stroke-width="3.5"/></svg>`;
+      s3Items = [];
+    }
+
+    function loseS3Heart(reasonText) {
+      if (!s3Active) return;
+      s3Hearts = Math.max(0, s3Hearts - 1);
+      updateS3Hud();
+
+      if (s3Hearts <= 0) {
+        stopStage3();
+        stopRunSound();
+        applyHeartLossVisual(0, () => {
+          setModal(
+            "حاول مرة أخرى",
+            reasonText || "خلصت قلوبك الخمسة داخل الكوخ.",
+            [
+              { text: "حاول مرة أخرى", className: "btn-retry", onClick: startStage3 },
+              { text: "القائمة الرئيسية", className: "btn-unlock", onClick: backToStart }
+            ]
+          );
+        });
+      } else {
+        applyHeartLossVisual(s3Hearts);
       }
-      if (shape === "rectangle") {
-        return `<svg width="46" height="42" viewBox="0 0 46 42"><rect x="5" y="11" width="36" height="20" fill="none" stroke="#f97316" stroke-width="3.5"/></svg>`;
+    }
+
+    function spawnSingleCabinMark(isKey) {
+      if (!s3Active) return;
+      const cfg = MODE_CONFIG[currentMode];
+
+      const w = cabinRoom.clientWidth;
+      const h = cabinRoom.clientHeight;
+      const marginX = 42;
+      const topMargin = 105;
+      const bottomMargin = 42;
+
+      const x = marginX + Math.random() * Math.max(40, w - marginX * 2);
+      const y = topMargin + Math.random() * Math.max(40, h - topMargin - bottomMargin);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cabin-item " + (isKey ? "clue" : "trap");
+      btn.style.left = `${x}px`;
+      btn.style.top = `${y}px`;
+      btn.textContent = isKey ? "🔑" : "⚠️";
+
+      const entry = { el: btn, timeoutId: null };
+
+      btn.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        if (!s3Active) return;
+        playClickSound();
+        clearTimeout(entry.timeoutId);
+        btn.remove();
+        s3Items = s3Items.filter(i => i !== entry);
+
+        if (!isKey) {
+          loseS3Heart("ضغطت على فخ داخل الكوخ وخسرت قلباً.");
+        } else {
+          s3Found += 1;
+          updateS3Hud();
+          if (s3Found >= cfg.s3Goal) {
+            stopStage3();
+            clearDamageOverlay();
+            startRunSound();
+            chaseTitle.textContent = "خرجت من الكوخ! انتقل للمرحلة الرابعة";
+            chaseActions.innerHTML = "";
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "btn-unlock";
+            nextBtn.textContent = "الانتقال للمرحلة الرابعة";
+            nextBtn.onclick = () => launchStage(4);
+            const retryBtn = document.createElement("button");
+            retryBtn.type = "button";
+            retryBtn.className = "btn-retry";
+            retryBtn.textContent = "إعادة المرحلة الثالثة";
+            retryBtn.onclick = startStage3;
+            chaseActions.appendChild(nextBtn);
+            chaseActions.appendChild(retryBtn);
+            chaseScene.classList.add("active");
+          }
+        }
+      });
+
+      entry.timeoutId = setTimeout(() => {
+        btn.remove();
+        s3Items = s3Items.filter(i => i !== entry);
+        if (isKey && s3Active) {
+          loseS3Heart("فوّت مفتاحاً داخل الكوخ وخسرت قلباً.");
+        }
+      }, cfg.s3KeyLifeMs);
+
+      cabinRoom.appendChild(btn);
+      s3Items.push(entry);
+    }
+
+    function scheduleCabinWave5s() {
+      if (!s3Active) return;
+      const cfg = MODE_CONFIG[currentMode];
+      const total = cfg.s3WaveItems;
+      const keysCount = cfg.s3WaveKeys;
+
+      const list = [];
+      for (let i = 0; i < total; i++) {
+        list.push(i < keysCount);
       }
-      if (shape === "triangle") {
-        return `<svg width="42" height="42" viewBox="0 0 42 42"><polygon points="21,6 37,
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+
+      for (let i = 0; i < list.length; i++) {
+        const delay = Math.round((i / total) * (cfg.s3WaveMs - 300) + Math.random() * 140);
+        const tid = setTimeout(() => spawnSingleCabinMark(list[i]), delay);
+        s3SpawnTimers.push(tid);
+      }
+
+      s3WaveTimer = setTimeout(scheduleCabinWave5s, cfg.s3WaveMs);
+    }
+
+    function startStage3() {
+      stopStage3();
+      clearDamageOverlay();
+      s3Hearts = MAX_HEARTS;
+      s3Found = 0;
+      s3Active = true;
+      loseModal.classList.remove("show");
+      stage3Screen.classList.add("active");
+      updateS3Hud();
+      startBgMusic();
+      scheduleCabinWave5s();
+    }
+
+    // --- كود المرحلة الرابعة: نفس الشارع والسرعات + مفاتيح دائرية + دخول بيت ---
+    function resizeS4Canvas() {
+      s4Canvas.width = window.innerWidth;
+      s4Canvas.height = window.innerHeight;
+      s4RotateTip.style.display = window.innerHeight > window.innerWidth ? "block" : "none";
+    }
+
+    function updateS4Hud() {
+      const cfg = MODE_CONFIG[currentMode];
+      s4HeartsEl.textContent = "❤️".repeat(Math.max(0, s4Hearts));
+      s4KeysEl.textContent = s4Keys;
+      s4GoalEl.textContent = cfg.s4Goal;
+    }
+
+    function triggerS4Jump() {
+      if (!s4Active || s4EnteringHouse || s4PlayerHidden) return;
+      playClickSound();
+      if (!s4IsJumping) {
+        s4IsJumping = true;
+        s4PlayerVy = 640;
+      }
+    }
+
+    s4JumpBtn.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      triggerS4Jump();
+    });
+
+    stage4Screen.addEventListener("pointerdown", (e) => {
+      if (e.target === s4JumpBtn || e.target.closest(".top-bar-btn") || e.target.closest(".s4-key-circle")) return;
+      triggerS4Jump();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (s4Active && (e.code === "Space" || e.code === "ArrowUp")) {
+        e.preventDefault();
+        triggerS4Jump();
+      }
+    });
+
+    function clearS4KeyCircles() {
+      clearTimeout(s4KeySpawnTimer);
+      s4KeySpawnTimer = null;
+      for (const item of s4ActiveKeyCircles) {
+        if (item.timeoutId) clearTimeout(item.timeoutId);
+        if (item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
+      }
+      s4ActiveKeyCircles = [];
+    }
+
+    function loseS4Heart(reasonText) {
+      if (!s4Active) return;
+      s4Hearts = Math.max(0, s4Hearts - 1);
+      updateS4Hud();
+
+      if (s4Hearts <= 0) {
+        stopStage4();
+        applyHeartLossVisual(0, () => {
+          setModal(
+            "حاول مرة أخرى",
+            reasonText || "خلصت قلوبك الخمسة في المرحلة الرابعة.",
+            [
+              { text: "حاول مرة أخرى", className: "btn-retry", onClick: startStage4 },
+              { text: "القائمة الرئيسية", className: "btn-unlock", onClick: backToStart }
+            ]
+          );
+        });
+      } else {
+        applyHeartLossVisual(s4Hearts);
+      }
+    }
+
+    function spawnS4KeyCircle() {
+      if (!s4Active || s4HouseSpawned || s4EnteringHouse || s4PlayerHidden) return;
+      const cfg = MODE_CONFIG[currentMode];
+
+      const w = s4KeysLayer.clientWidth;
+      const h = s4KeysLayer.clientHeight;
+      const roadTopY = Math.max(190, h * 0.68);
+      const x = 65 + Math.random() * Math.max(50, w - 130);
+      const y = 105 + Math.random() * Math.max(50, roadTopY - 135);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "s4-key-circle";
+      btn.style.left = `${x}px`;
+      btn.style.top = `${y}px`;
+      btn.textContent = "🔑";
+
+      const entry = { el: btn, timeoutId: null };
+
+      btn.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        if (!s4Active) return;
+        playClickSound();
+        clearTimeout(entry.timeoutId);
+        btn.remove();
+        s4ActiveKeyCircles = s4ActiveKeyCircles.filter(c => c !== entry);
+
+        s4Keys += 1;
+        updateS4Hud();
+
+        if (s4Keys >= cfg.s4Goal && !s4HouseSpawned) {
+          clearS4KeyCircles();
+          s4HouseSpawned = true;
+          s4HouseX = s4Canvas.width - 190;
+        }
+      });
+
+      entry.timeoutId = setTimeout(() => {
+        btn.remove();
+        s4ActiveKeyCircles = s4ActiveKeyCircles.filter(c => c !== entry);
+        if (s4Active && !s4HouseSpawned) {
+          loseS4Heart("فوّت ضغطة مفتاح وخسرت قلباً.");
+        }
+      }, cfg.s4KeyLifeMs);
+
+      s4KeysLayer.appendChild(btn);
+      s4ActiveKeyCircles.push(entry);
+
+      if (s4Active && !s4HouseSpawned) {
+        s4KeySpawnTimer = setTimeout(spawnS4KeyCircle, cfg.s4KeyIntervalMs);
+      }
+    }
+
+    function spawnS4Obstacle(stepNum) {
+      if (stepNum <= 15 || s4HouseSpawned) return;
+      const baseX = s4Canvas.width + 60;
+      const makeSign = Math.random() < 0.45;
+      s4Obstacles.push(makeSign
+        ? { type: "sign", x: baseX, w: 34, h: 54, color: "#facc15" }
+        : { type: "car", x: baseX, w: 82, h: 38, color: Math.random() < 0.5 ? "#ef4444" : "#3b82f6" }
+      );
+    }
+
+    function stopStage4() {
+      s4Active = false;
+      if (s4RafId) cancelAnimationFrame(s4RafId);
+      s4RafId = null;
+      clearS4KeyCircles();
+      stopRunSound();
+    }
+
+    function startStage4() {
+      resizeS4Canvas();
+      stopStage4();
+      clearDamageOverlay();
+
+      s4Hearts = MAX_HEARTS;
+      s4Keys = 0;
+      s4StepTicker = 0;
+      s4LastObstacleStep = 0;
+      s4RoadScroll = 0;
+      s4Obstacles = [];
+      s4HouseSpawned = false;
+      s4HouseX = 0;
+      s4EnteringHouse = false;
+      s4PlayerHidden = false;
+      s4PlayerX = Math.max(90, s4Canvas.width * 0.16);
+      s4PlayerYOffset = 0;
+      s4PlayerVy = 0;
+      s4IsJumping = false;
+      s4InvulnTimer = 0;
+      s4Active = true;
+      s4LastFrame = performance.now();
+
+      loseModal.classList.remove("show");
+      stage4Screen.classList.add("active");
+      updateS4Hud();
+      startRunSound();
+
+      s4KeySpawnTimer = setTimeout(spawnS4KeyCircle, 850);
+      s4RafId = requestAnimationFrame(loopStage4);
+    }
+
+    function drawStage4(roadTopY) {
+      drawNightRoadBase(s4Ctx, s4Canvas, s4RoadScroll, roadTopY);
+
+      if (s4HouseSpawned) {
+        const houseW = 150;
+        const houseH = 126;
+        const houseY = roadTopY - houseH + 12;
+
+        // سقف البيت
+        s4Ctx.fillStyle = "#1d4ed8";
+        s4Ctx.beginPath();
+        s4Ctx.moveTo(s4HouseX - 14, houseY + 36);
+        s4Ctx.lineTo(s4HouseX + houseW * 0.5, houseY - 14);
+        s4Ctx.lineTo(s4HouseX + houseW + 14, houseY + 36);
+        s4Ctx.closePath();
+        s4Ctx.fill();
+
+        // جدران البيت
+        s4Ctx.fillStyle = "#e2e8f0";
+        s4Ctx.fillRect(s4HouseX, houseY + 36, houseW, houseH - 36);
+
+        // باب البيت
+        s4Ctx.fillStyle = "#7c2d12";
+        s4Ctx.fillRect(s4HouseX + 26, houseY + 56, 42, houseH - 56);
+
+        // نافذة البيت
+        s4Ctx.fillStyle = "#fde047";
+        s4Ctx.fillRect(s4HouseX + 86, houseY + 58, 34, 28);
+      }
+
+      drawObstaclesOnRoad(s4Ctx, s4Obstacles, roadTopY);
+
+      if (!s4PlayerHidden) {
+        drawRunnerPlayer(s4Ctx, s4PlayerX, roadTopY, s4PlayerYOffset, s4IsJumping, s4InvulnTimer, s4RoadScroll);
+      }
+    }
+
+    function loopStage4(now) {
+      if (!s4Active) return;
+      const dt = Math.min(0.05, (now - s4LastFrame) / 1000);
+      s4LastFrame = now;
+
+      if (s4InvulnTimer > 0) s4InvulnTimer = Math.max(0, s4InvulnTimer - dt);
+
+      const roadTopY = Math.max(190, s4Canvas.height * 0.68);
+
+      if (s4IsJumping) {
+        s4PlayerYOffset += s4PlayerVy * dt;
+        s4PlayerVy -= 1550 * dt;
+        if (s4PlayerYOffset <= 0) {
+          s4PlayerYOffset = 0;
+          s4PlayerVy = 0;
+          s4IsJumping = false;
+        }
+      }
+
+      const cfg = MODE_CONFIG[currentMode];
+      const progressRatio = Math.min(1, s4Keys / cfg.s4Goal);
+      const stepsPerSec = getCurrentStepsPerSec(progressRatio);
+
+      if (!s4EnteringHouse && !s4PlayerHidden) {
+        s4StepTicker += stepsPerSec * dt;
+        const pxSpeed = stepsPerSec * 42;
+        s4RoadScroll += pxSpeed * dt;
+
+        const currentIntStep = Math.floor(s4StepTicker);
+        if (currentIntStep - s4LastObstacleStep >= 15 && !s4HouseSpawned) {
+          s4LastObstacleStep = currentIntStep;
+          spawnS4Obstacle(currentIntStep);
+        }
+
+        const pLeft = s4PlayerX + 6;
+        const pRight = s4PlayerX + 28;
+        const pBottom = roadTopY - s4PlayerYOffset + 2;
+        const pTop = roadTopY - 48 - s4PlayerYOffset;
+
+        for (let i = s4Obstacles.length - 1; i >= 0; i--) {
+          const ob = s4Obstacles[i];
+          ob.x -= pxSpeed * dt;
+
+          const obLeft = ob.x + 6;
+          const obRight = ob.x + ob.w - 6;
+          const obTop = roadTopY - ob.h + 4;
+          const obBottom = roadTopY + 4;
+
+          if (pRight > obLeft && pLeft < obRight && pBottom > obTop && pTop < obBottom) {
+            if (s4InvulnTimer <= 0) {
+              s4InvulnTimer = 1.1;
+              loseS4Heart("صدمت بعقبة وخسرت قلباً في المرحلة الرابعة.");
+            }
+          }
+
+          if (ob.x + ob.w < -80) {
+            s4Obstacles.splice(i, 1);
+          }
+        }
+
+        if (s4HouseSpawned) {
+          s4HouseX -= pxSpeed * 0.55 * dt;
+          if (s4HouseX <= s4PlayerX + 95) {
+            s4EnteringHouse = true;
+          }
+        }
+      } else if (s4EnteringHouse && !s4PlayerHidden) {
+        const doorX = s4HouseX + 42;
+        s4PlayerX += 190 * dt;
+        if (s4PlayerX >= doorX) {
+          s4PlayerHidden = true;
+          stopStage4();
+          clearDamageOverlay();
+          startBgMusic();
+          setModal(
+            "دخلت البيت!",
+            "أنهيت المرحلة الرابعة ودخلت البيت بنجاح استعداداً للمرحلة الخامسة.",
+            [
+              { text: "الانتقال للمرحلة الخامسة", className: "btn-unlock", onClick: () => launchStage(5) },
+              { text: "القائمة الرئيسية", className: "btn-retry", onClick: backToStart }
+            ]
+          );
+        }
+      }
+
+      drawStage4(roadTopY);
+      if (s4Active) {
+        s4RafId = requestAnimationFrame(loopStage4);
+      }
+    }
+
+    function backToStart() {
+      hideAllStages();
+      stopRunSound();
+      startScreen.classList.remove("hidden");
+    }
+
+    window.addEventListener("resize", () => {
+      if (s2Active) resizeS2Canvas();
+      if (s4Active) resizeS4Canvas();
+    });
+
+    loadProgress();
+    ["easy", "medium", "hard"].forEach(m => {
+      document.getElementById("modeBtn-" + m).classList.toggle("selected", m === currentMode);
+    });
+    updateS1Hud();
+    updateS2Hud();
+    updateS3Hud();
+    updateS4Hud();
+  </script>
+</body>
+</html>
